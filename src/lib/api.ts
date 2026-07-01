@@ -38,8 +38,15 @@ export const accountOffersApi = {
   duplicate: (id: number) =>
     api.post(`/account-offers/${id}/duplicate`).then((r) => r.data),
 
-  bulkUpdatePrice: (data: { external_id: string; price: number }[]) =>
-    api.post('/account-offers/bulk-update-price', { items: data }).then((r) => r.data),
+  bulkUpdatePrice: (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return api
+      .post('/account-offers/bulk-update-price', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((r) => r.data);
+  },
 };
 
 // ─── Currency Offers ──────────────────────────────────────────────────────────

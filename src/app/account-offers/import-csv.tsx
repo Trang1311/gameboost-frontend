@@ -83,18 +83,11 @@ export function ImportCSV({ onClose }: ImportCSVProps) {
 
   const importMut = useMutation({
     mutationFn: async () => {
-      const validItems = parsedItems.filter((item) => !item.error);
-      if (validItems.length === 0) {
-        throw new Error('Không có item hợp lệ để import');
+      if (!file) {
+        throw new Error('Vui lòng chọn file CSV');
       }
 
-      const result = await accountOffersApi.bulkUpdatePrice(
-        validItems.map((item) => ({
-          external_id: item.external_id,
-          price: item.price,
-        }))
-      );
-
+      const result = await accountOffersApi.bulkUpdatePrice(file);
       return result;
     },
     onSuccess: (result: any) => {
